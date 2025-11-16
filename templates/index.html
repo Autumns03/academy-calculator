@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학원비 일할결제 계산기</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2, h3 { text-align: center; }
+        
+        form { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; }
+        input[type="date"] { padding: 8px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        
+        h3.error { color: red; } /* 오류 메시지 */
+        
+        .results-container { margin-top: 30px; }
+        .result-case { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+        .result-case h4 { margin-top: 0; color: #0056b3; }
+        .result-case p { margin: 5px 0; }
+        .result-case strong { font-size: 1.2em; color: #28a745; }
+        .total { border-top: 1px solid #ccc; padding-top: 10px; margin-top: 10px; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <h2>학원비 일할결제 계산기</h2>
+    
+    <form method="POST">
+        <label for="start_date">시작일:</label>
+        <input type="date" id="start_date" name="start_date">
+        
+        <label for="end_date">종료일:</label>
+        <input type="date" id="end_date" name="end_date">
+        
+        <button type="submit">계산하기</button>
+    </form>
+    
+    <hr>
+    
+    {% if error %}
+        <h3 class="error">{{ error }}</h3>
+    {% endif %}
+
+    {% if results %}
+        <div class="results-container">
+            <h3>
+                계산 기간: {{ results.start }} ~ {{ results.end }} (총 {{ results.num_days }}일)
+            </h3>
+            
+            <div class="result-case">
+                <h4>1. 49만원 결제</h4>
+                <p>일할 금액: <strong>{{ results.case1 }}원</strong></p>
+            </div>
+            
+            <div class="result-case">
+                <h4>2. 72만원 결제</h4>
+                <p>일할 금액: <strong>{{ results.case2 }}원</strong></p>
+            </div>
+
+            <div class="result-case">
+                <h4>3. 72만원 (62만원 + 10만원) 분리 결제</h4>
+                <p>단말기 A (62만): <strong>{{ results.case3_a }}원</strong></p>
+                <p>단말기 B (10만): <strong>{{ results.case3_b }}원</strong></p>
+                <p class="total">총 합계: {{ results.case3_total }}원</p>
+            </div>
+
+            <div class="result-case">
+                <h4>4. 49만원 (39만원 + 10만원) 분리 결제</h4>
+                <p>단말기 A (39만): <strong>{{ results.case4_a }}원</strong></p>
+                <p>단말기 B (10만): <strong>{{ results.case4_b }}원</strong></p>
+                <p class="total">총 합계: {{ results.case4_total }}원</p>
+            </div>
+            
+        </div>
+    {% endif %}
+
+</body>
+</html>
